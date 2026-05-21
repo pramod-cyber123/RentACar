@@ -47,7 +47,7 @@
 </head>
 <body class="bg-onyx-950 text-white font-sans antialiased overflow-x-hidden">
 
-    <!-- ================= GLOBAL HEADER (USE IN ALL FILES) ================= -->
+    <!-- ================= GLOBAL HEADER ================= -->
     <div class="bg-gradient-to-r from-gold-900 via-gold-700 to-gold-950 text-white py-2 px-4 text-center text-xs font-semibold tracking-widest uppercase">
         <i class="fa-solid fa-crown mr-2"></i> VIP Delivery Direct to Dubai DXB & Doha Hamad Airports • 24/7 Concierge
     </div>
@@ -76,7 +76,6 @@
     </header>
     <!-- ==================================================================== -->
 
-    <!-- Main Content: Home -->
     <main>
         <section class="relative min-h-[92vh] flex items-center justify-center bg-black overflow-hidden pt-10">
             <div class="absolute inset-0 z-0">
@@ -86,50 +85,37 @@
             
             <div class="relative z-10 max-w-7xl mx-auto px-4 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 <div class="lg:col-span-7 space-y-6">
-                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gold-950/80 border border-gold-500/30 text-gold-400 text-xs font-bold uppercase tracking-widest">
-                        <i class="fa-solid fa-gem"></i> Dubai & Doha's Ultimate Fleet
-                    </div>
                     <h1 class="font-serif text-5xl md:text-7xl font-bold leading-tight" data-translate="hero_title">
-                        Drive The Luxury <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-200 to-gold-600">Golden Roads</span>
+                        Drive The Luxury Golden Roads <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-200 to-gold-600">Golden Roads</span>
                     </h1>
-                    <p class="text-gray-300 text-lg max-w-2xl font-light" data-translate="hero_desc">
-                        Access our pristine collection of hypercars and elite SUVs. Delivered directly to your private villa, five-star hotel, or runway terminal in the UAE and Qatar.
-                    </p>
-                    <div class="flex gap-6 text-xs font-semibold uppercase text-gray-400 pt-4">
-                        <span><i class="fa-solid fa-circle-check text-gold-500"></i> No Deposit Required</span>
-                        <span><i class="fa-solid fa-circle-check text-gold-500"></i> Crypto Accepted</span>
-                    </div>
                 </div>
 
                 <div class="lg:col-span-5">
                     <div class="glass-premium rounded-2xl p-8 border border-gold-500/20 relative">
-                        <div class="absolute -top-3 left-6 px-4 py-1 bg-gradient-to-r from-gold-500 to-gold-700 text-black text-[10px] font-extrabold uppercase rounded-full">Instant Estimator</div>
-                        <h3 class="text-xl font-bold mb-6 text-white font-serif pt-2">Plan Your Escape</h3>
-                        
                         <form action="booking.html" class="space-y-4">
-                            
-                            <!-- Pick-up & Drop-off Locations -->
+                            <!-- Trip Type -->
+                            <div class="flex gap-6 pb-2 border-b border-gold-900/30">
+                                <label class="trip-type-label flex items-center gap-2 text-sm text-white font-semibold cursor-pointer">
+                                    <input type="radio" name="trip_type" value="round" checked onchange="toggleTripType()"> Round Trip
+                                </label>
+                                <label class="trip-type-label flex items-center gap-2 text-sm text-gray-400 font-semibold cursor-pointer">
+                                    <input type="radio" name="trip_type" value="one_way" onchange="toggleTripType()"> One-Way
+                                </label>
+                            </div>
+
+                            <!-- Location Fields -->
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
+                                <div id="pickup-wrapper" class="sm:col-span-2 transition-all duration-300">
                                     <label class="block text-[10px] font-bold text-gold-400 uppercase mb-1.5">Pick-up Location</label>
-                                    <select class="w-full bg-onyx-900 border border-gold-900/40 text-white rounded-lg px-4 py-3 text-sm focus:ring-1 focus:ring-gold-500 outline-none">
-                                        <option>Dubai Int. Airport (DXB)</option>
-                                        <option>Hamad Int. Airport (Doha)</option>
-                                        <option>Luxury Penthouse Delivery</option>
-                                    </select>
+                                    <input type="text" placeholder="Enter city or area" class="w-full bg-onyx-900 border border-gold-900/40 text-white rounded-lg px-4 py-3 text-sm focus:ring-1 focus:ring-gold-500 outline-none">
                                 </div>
-                                <div>
+                                <div id="dropoff-wrapper" class="hidden transition-all duration-300">
                                     <label class="block text-[10px] font-bold text-gold-400 uppercase mb-1.5">Drop-off Location</label>
-                                    <select class="w-full bg-onyx-900 border border-gold-900/40 text-white rounded-lg px-4 py-3 text-sm focus:ring-1 focus:ring-gold-500 outline-none">
-                                        <option>Same as Pick-up</option>
-                                        <option>Dubai Int. Airport (DXB)</option>
-                                        <option>Hamad Int. Airport (Doha)</option>
-                                        <option>Dubai Marina Showroom</option>
-                                    </select>
+                                    <input type="text" placeholder="Enter city or area" class="w-full bg-onyx-900 border border-gold-900/40 text-white rounded-lg px-4 py-3 text-sm focus:ring-1 focus:ring-gold-500 outline-none">
                                 </div>
                             </div>
-                            
-                            <!-- Pick-up & Drop-off Dates (Kept exactly the same) -->
+
+                            <!-- Dates -->
                             <div class="grid grid-cols-2 gap-4">
                                 <div>
                                     <label class="block text-[10px] font-bold text-gold-400 uppercase mb-1.5">Pick-up Date</label>
@@ -141,136 +127,83 @@
                                 </div>
                             </div>
 
-                            <!-- Service Preference: Self Drive vs Chauffeur -->
+                            <!-- Service Preference -->
                             <div class="pt-2">
                                 <label class="block text-[10px] font-bold text-gold-400 uppercase mb-2">Service Preference</label>
                                 <div class="flex gap-6">
-                                    <label class="flex items-center gap-2 text-sm text-gray-300 cursor-pointer hover:text-white transition-colors">
-                                        <input type="radio" name="service_type" value="self_drive" checked class="w-4 h-4 cursor-pointer"> 
-                                        Self-Drive
-                                    </label>
-                                    <label class="flex items-center gap-2 text-sm text-gray-300 cursor-pointer hover:text-white transition-colors">
-                                        <input type="radio" name="service_type" value="chauffeur" class="w-4 h-4 cursor-pointer"> 
-                                        Chauffeur Driven
-                                    </label>
+                                    <label class="service-label flex items-center gap-2 text-sm text-white font-semibold cursor-pointer"><input type="radio" name="service_type" value="self" checked onchange="updateServiceState()"> Self-Drive</label>
+                                    <label class="service-label flex items-center gap-2 text-sm text-gray-400 font-semibold cursor-pointer"><input type="radio" name="service_type" value="chauffeur" onchange="updateServiceState()"> Chauffeur</label>
                                 </div>
                             </div>
 
-                            <button type="submit" class="w-full btn-shimmer bg-gradient-to-r from-gold-500 to-gold-700 text-black py-4 rounded-lg text-xs font-bold uppercase tracking-widest mt-4">
-                                Explore Live Rates <i class="fa-solid fa-arrow-right ml-2"></i>
-                            </button>
+                            <button type="submit" class="w-full btn-shimmer bg-gradient-to-r from-gold-500 to-gold-700 text-black py-4 rounded-lg text-xs font-bold uppercase tracking-widest mt-4">Explore Rates</button>
                         </form>
-
                     </div>
                 </div>
             </div>
         </section>
-
-        <!-- Car Fleet Grid Preview -->
+<!-- Dynamic Car Fleet Grid -->
         <section class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-12">
                 <span class="text-gold-500 text-xs font-bold uppercase tracking-[0.3em]">The Apex Collection</span>
-                <h2 class="font-serif text-3xl md:text-4xl font-semibold mt-2 text-white">Car Signature Fleet</h2>
+                <h2 class="font-serif text-3xl md:text-4xl font-semibold mt-2 text-white">Signature Fleet Preview</h2>
                 <div class="h-[1px] w-16 bg-gold-500/50 mx-auto mt-6"></div>
             </div>
             
-            <!-- Target for JS Injection -->
+            <!-- Fleet Grid Target -->
             <div id="index-fleet-grid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3"></div>
             
             <div class="text-center mt-12">
-                <a href="fleet.html" class="inline-block border border-gold-500 text-gold-500 hover:bg-gold-500 hover:text-black px-8 py-3 rounded-full text-xs font-bold uppercase tracking-widest transition-all">View Full Showroom Details</a>
+                <a href="fleet.html" class="inline-block border border-gold-500 text-gold-500 hover:bg-gold-500 hover:text-black px-8 py-3 rounded-full text-xs font-bold uppercase tracking-widest transition-all">View All 40+ Supercars</a>
             </div>
         </section>
     </main>
 
-    <!-- ================= GLOBAL FOOTER (USE IN ALL FILES) ================= -->
-    <footer class="bg-black border-t border-gold-900/20 pt-16 pb-8">
-        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8 border-b border-gray-900 pb-12 mb-8">
-            <div>
-                <span class="font-serif text-2xl font-bold text-white">APEX<span class="text-gold-500">LUXE</span></span>
-                <p class="text-gray-500 text-sm mt-4">The premier luxury mobility provider serving the elite of the GCC.</p>
-            </div>
-            <div>
-                <h4 class="text-gold-500 text-xs font-bold uppercase mb-4">Explore</h4>
-                <ul class="space-y-2 text-sm text-gray-400">
-                    <li><a href="fleet.html" class="hover:text-gold-400">The Collection</a></li>
-                    <li><a href="services.html" class="hover:text-gold-400">Bespoke Services</a></li>
-                    <li><a href="chauffeur.html" class="hover:text-gold-400">Chauffeur Driven</a></li>
-                </ul>
-            </div>
-            <div>
-                <h4 class="text-gold-500 text-xs font-bold uppercase mb-4">Locations</h4>
-                <ul class="space-y-2 text-sm text-gray-400">
-                    <li><a href="locations.html" class="hover:text-gold-400">Dubai Marina Showroom</a></li>
-                    <li><a href="locations.html" class="hover:text-gold-400">The Pearl-Qatar</a></li>
-                    <li><a href="contact.html" class="hover:text-gold-400">Airport Terminals</a></li>
-                </ul>
-            </div>
-            <div>
-                <h4 class="text-gold-500 text-xs font-bold uppercase mb-4">Support</h4>
-                <ul class="space-y-2 text-sm text-gray-400">
-                    <li><a href="faq.html" class="hover:text-gold-400">FAQs & Policies</a></li>
-                    <li><a href="terms.html" class="hover:text-gold-400">Terms & Conditions</a></li>
-                    <li><a href="booking.html" class="hover:text-gold-400">Manage Booking</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="text-center text-gray-600 text-xs max-w-7xl mx-auto px-4 flex justify-between">
-            <p>&copy; 2026 APEX LUXE Rent a Car LLC. Dubai, UAE | Doha, Qatar.</p>
-            <div class="space-x-4 text-lg">
-                <i class="fa-brands fa-instagram hover:text-gold-400 cursor-pointer"></i>
-                <i class="fa-brands fa-whatsapp hover:text-gold-400 cursor-pointer"></i>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Global Translation & Fleet Rendering Engine -->
     <script>
-        // 1. Language Logic
-        const ApexLang = {
-            dict: {
-                en: { hero_title: "Drive The Luxury <br><span class='text-transparent bg-clip-text bg-gradient-to-r from-gold-200 to-gold-600'>Golden Roads</span>", hero_desc: "Access our pristine collection of hypercars and elite SUVs. Delivered directly to your private villa, five-star hotel, or runway terminal in the UAE and Qatar." },
-                ar: { hero_title: "تحكم بـ <br><span class='text-transparent bg-clip-text bg-gradient-to-r from-gold-200 to-gold-600'>الطرق الذهبية</span>", hero_desc: "احصل على وصول حصري إلى مجموعتنا من السيارات الخارقة وسيارات الدفع الرباعي الفاخرة. يتم تسليمها مباشرة إلى الفيلا الخاصة بك، فندقك، أو المطار في الإمارات وقطر." }
-            },
-            set: function(lang) {
-                document.documentElement.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
-                document.documentElement.setAttribute('lang', lang);
-                
-                document.getElementById('lang-' + lang).classList.add('bg-gold-500', 'text-black');
-                document.getElementById('lang-' + lang).classList.remove('text-gray-400');
-                const otherLang = lang === 'en' ? 'ar' : 'en';
-                document.getElementById('lang-' + otherLang).classList.remove('bg-gold-500', 'text-black');
-                document.getElementById('lang-' + otherLang).classList.add('text-gray-400');
+        function toggleTripType() {
+            const isOneWay = document.querySelector('input[name="trip_type"]:checked').value === 'one_way';
+            const pickupWrapper = document.getElementById('pickup-wrapper');
+            const dropoffWrapper = document.getElementById('dropoff-wrapper');
+            
+            document.querySelectorAll('.trip-type-label').forEach(label => {
+                const radio = label.querySelector('input');
+                label.className = radio.checked ? "trip-type-label flex items-center gap-2 text-sm text-white font-semibold cursor-pointer" : "trip-type-label flex items-center gap-2 text-sm text-gray-400 font-semibold cursor-pointer";
+            });
 
-                document.querySelectorAll('[data-translate]').forEach(el => {
-                    const key = el.getAttribute('data-translate');
-                    if(this.dict[lang][key]) el.innerHTML = this.dict[lang][key];
-                });
+            if (isOneWay) {
+                pickupWrapper.classList.remove('sm:col-span-2');
+                dropoffWrapper.classList.remove('hidden');
+            } else {
+                pickupWrapper.classList.add('sm:col-span-2');
+                dropoffWrapper.classList.add('hidden');
             }
-        };
+        }
 
-        // 2. Car Grid Render Logic
+        function updateServiceState() {
+            document.querySelectorAll('.service-label').forEach(label => {
+                const radio = label.querySelector('input');
+                label.className = radio.checked ? "service-label flex items-center gap-2 text-sm text-white font-semibold cursor-pointer" : "service-label flex items-center gap-2 text-sm text-gray-400 font-semibold cursor-pointer";
+            });
+        }
+    </script>
+<script>
         document.addEventListener('DOMContentLoaded', () => {
             const indexGrid = document.getElementById('index-fleet-grid');
             
-            // Pool of Unsplash IDs representing High-end Cars
+            // 20 High-quality Unsplash luxury car image IDs
             const carImageIds = [
-                '1592198084033-aade902d1aae', '1520031441872-265e4ff70366', '1542282088-fe8426682b8f', 
-                                '1566473965997-3de9c817e938',  '1618843479313-40f8afb4b4d8', 
-                '1555215695-3004980ad54e', '1614162692292-7ac56d7f7f1e',  '1549317661-bd32c8ce0db2',
-                 '1552519507-da3b142c6e3d', 
-                                '1605559424843-9e4c228bf1c2', 
+                 '1592198084033-aade902d1aae', '1520031441872-265e4ff70366', 
+                '1542282088-fe8426682b8f',  '1506744038136-46273834b3fb', 
+                '1617814076367-b759c7d7e738',                 '1605559424843-9e4c228bf1c2', '1566473965997-3de9c817e938', 
+                '1618843479313-40f8afb4b4d8'
             ];
 
-            // Render HTML string into grid
             indexGrid.innerHTML = carImageIds.map(id => `
                 <div class="glass-premium rounded-lg overflow-hidden group cursor-pointer relative border border-gold-900/30 hover:border-gold-500/50 transition-colors">
-                    <div class="aspect-w-16 aspect-h-11">
-                        <img src="https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=400&q=80" 
-                             alt="Luxury Car Thumbnail" 
-                             loading="lazy" 
-                             class="w-full h-32 object-cover group-hover:scale-110 transition-transform duration-700 ease-in-out">
-                    </div>
+                    <img src="https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=400&q=80" 
+                         alt="Luxury Car" 
+                         loading="lazy" 
+                         class="w-full h-32 object-cover group-hover:scale-110 transition-transform duration-700 ease-in-out">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     <div class="absolute bottom-2 left-3 right-3 flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                         <span class="text-[9px] font-bold text-gold-400 uppercase tracking-wider">Available</span>
@@ -280,6 +213,5 @@
             `).join('');
         });
     </script>
-    <!-- ==================================================================== -->
 </body>
 </html>
